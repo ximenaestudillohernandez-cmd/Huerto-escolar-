@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Huerto prototipo </title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- APP HUERTO ESCOLAR - Multiestilos (A/B/C) -->
+<div id="app" class="theme-a"> <!-- cambia a theme-b o theme-c para ver otras opciones -->
+  <header class="topbar">
+    <div class="left">
+      <button id="btnUser" class="iconbtn">👤</button>
+    </div>
+    <h1 id="title">Mi Huerto</h1>
+    <div class="right">
+      <select id="themeSelect" title="Tema">
+        <option value="theme-a">A - Blanco iOS</option>
+        <option value="theme-b">B - Colorido escolar</option>
+        <option value="theme-c">C - Naturaleza premium</option>
+      </select>
+      <button id="btnSettings" class="iconbtn">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PLANT CARDS HORIZONTAL -->
+    <section class="plant-cards" id="plantCards"></section>
+
+    <!-- indicador tap -->
+    <p class="hint">▶ Pulsa una planta para abrir su ficha</p>
+
+    <!-- ACCIONES PRINCIPALES -->
+    <section class="actions-grid">
+      <button class="action" data-section="platas">🍃 Platas</button>
+      <button class="action" data-section="abonos">🧂 Abonos</button>
+      <button class="action" data-section="regar">💧 Regar</button>
+      <button class="action" data-section="calendario">📅 Calendario</button>
+    </section>
+
+    <section class="actions-grid">
+      <button class="action" data-section="sensores">🔘 Sensores</button>
+      <button class="action" data-section="proyectos">💡 Proyectos</button>
+      <button class="action" data-section="add">➕ Añadir</button>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="navbtn" data-section="platas">🍃</button>
+    <button class="navbtn" data-section="abonos">🧂</button>
+    <button class="navbtn" data-section="regar">💧</button>
+    <button class="navbtn" data-section="calendario">📅</button>
+    <button class="navbtn" data-section="add">➕</button>
+  </nav>
+
+  <!-- OVERLAY + SCREENS -->
+  <div id="overlay" class="hidden"></div>
+
+  <!-- PERFIL -->
+  <div class="screen" id="screenUser">
+    <h2 data-i18n="perfil">Perfil</h2>
+    <div class="profile-row">
+      <div id="avatarPreview" class="avatar">👩‍🌾</div>
+      <div>
+        <label data-i18n="name">Nombre</label>
+        <input id="userName" type="text" value="Sofía">
+        <label data-i18n="group">Grupo</label>
+        <input id="userGroup" type="text" value="3°A">
+        <label data-i18n="progress">Progreso</label>
+        <progress id="userProgress" max="100" value="72"></progress>
+      </div>
+    </div>
+    <label data-i18n="changeAvatar">Cambiar avatar</label>
+    <select id="avatarSelect">
+      <option>👩‍🌾</option>
+      <option>🧑‍🌾</option>
+      <option>👩‍🔬</option>
+      <option>🧑‍🏫</option>
+    </select>
+
+    <div class="section-footer">
+      <small>Sirve para:</small>
+      <ul>
+        <li>Ver tu perfil (nombre, grupo, foto).</li>
+        <li>Ver tu progreso en el huerto.</li>
+        <li>Cambiar tu avatar.</li>
+      </ul>
+      <div class="screen-actions">
+        <button onclick="saveProfile()">Guardar</button>
+        <button onclick="closeScreens()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AJUSTES -->
+  <div class="screen" id="screenSettings">
+    <h2 data-i18n="ajustes">Ajustes</h2>
+
+    <label data-i18n="language">Idioma</label>
+    <select id="langSelect">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+
+    <label>Notificaciones</label>
+    <div><input id="notifToggle" type="checkbox" checked> Recibir recordatorios</div>
+
+    <label>Permisos del maestro</label>
+    <div>
+      <select id="teacherPerm">
+        <option value="view">Ver solo</option>
+        <option value="edit">Editar</option>
+        <option value="manage">Gestionar</option>
+      </select>
+    </div>
+
+    <div class="section-footer">
+      <small>Sirve para:</small>
+      <ul>
+        <li>Cambiar idioma, notificaciones.</li>
+        <li>Configurar permisos del maestro.</li>
+        <li>Cerrar sesión o salir.</li>
+      </ul>
+      <div class="screen-actions">
+        <button onclick="logout()">Cerrar sesión</button>
+        <button onclick="closeScreens()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHA PLANTA -->
+  <div class="screen" id="screenPlant">
+    <h2 id="plantTitle">Planta</h2>
+    <div class="plant-top">
+      <div id="plantIcon" class="avatar">🌿</div>
+      <div>
+        <p id="plantSpecies">Especie</p>
+        <p id="plantAge">Edad: -- días</p>
+        <p id="plantHealth">Salud: --%</p>
+        <p id="plantQuickStatus">Estado: --</p>
+      </div>
+    </div>
+
+    <div class="plant-actions">
+      <button onclick="plantAction('regar')">💧 Regar ahora</button>
+      <button onclick="plantAction('abonar')">🧂 Abonar</button>
+      <button onclick="openNote()">✏️ Añadir nota</button>
+      <button onclick="markProblem()">⚠️ Reportar problema</button>
+    </div>
+
+    <h3>Historial</h3>
+    <ul id="plantHistoryList" class="historyList"></ul>
+
+    <h3>Notas</h3>
+    <ul id="plantNotesList" class="historyList"></ul>
+
+    <div class="section-footer">
+      <div class="screen-actions">
+        <button onclick="closeScreens()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATAS (lista completa) -->
+  <div class="screen big" id="screenPlatas">
+    <h2>Platas</h2>
+    <p class="desc">Sirve para: Ver TODAS las plantas del huerto, cuáles plantar según temporada, agregar nuevas, ver cuidados.</p>
+    <div id="allPlantsList" class="list"></div>
+    <div class="screen-actions"><button onclick="closeScreens()">Cerrar</button></div>
+  </div>
+
+  <!-- ABONOS -->
+  <div class="screen big" id="screenAbonos">
+    <h2>Abonos</h2>
+    <p class="desc">Sirve para: Ver los tipos de abonos, cuándo usarlos, registrar abonos y programar.</p>
+    <div id="fertList" class="list"></div>
+    <div class="screen-actions"><button onclick="closeScreens()">Cerrar</button></div>
+  </div>
+
+  <!-- REGAR -->
+  <div class="screen big" id="screenRegar">
+    <h2>Regar</h2>
+    <p class="desc">Sirve para: Ver qué plantas necesitan riego hoy, calendario recomendado, regar ahora y ver historial.</p>
+    <div id="needWaterList" class="list"></div>
+    <div class="screen-actions"><button onclick="closeScreens()">Cerrar</button></div>
+  </div>
+
+  <!-- CALENDARIO (simple) -->
+  <div class="screen big" id="screenCalendario">
+    <h2>Calendario</h2>
+    <p class="desc">Sirve para: Ver tareas por día (riego, abonos, podas), recibir recordatorios y ver lo que falta.</p>
+    <div id="calendarList" class="list"></div>
+    <div class="screen-actions"><button onclick="closeScreens()">Cerrar</button></div>
+  </div>
+
+  <!-- SENSORES -->
+  <div class="screen big" id="screenSensores">
+    <h2>Sensores</h2>
+    <p class="desc">Sirve para: Ver humedad, luz, temperatura. Si no hay sensores muestra guía manual.</p>
+    <div id="sensorsGrid" class="sensorsGrid"></div>
+    <div class="section-footer">
+      <small>Guía manual: entierra un palillo para medir humedad; observa hojas para luz.</small>
+      <div class="screen-actions"><button onclick="closeScreens()">Cerrar</button></div>
+    </div>
+  </div>
+
+  <!-- PROYECTOS -->
+  <div class="screen big" id="screenProyectos">
+    <h2>Proyectos</h2>
+    <p class="desc">Sirve para: Actividades escolares, retos semanales, tutoriales y evidencias de alumnos.</p>
+    <div id="projectsList" class="list"></div>
+    <div class="screen-actions"><button onclick="closeScreens()">Cerrar</button></div>
+  </div>
+
+  <!-- AÑADIR -->
+  <div class="screen big" id="screenAdd">
+    <h2>Añadir</h2>
+    <p class="desc">Sirve para: Añadir planta, registrar cosecha, reportar problema o añadir nota general.</p>
+
+    <div class="form-row">
+      <label>Tipo</label>
+      <select id="addType">
+        <option value="plant">Añadir planta</option>
+        <option value="harvest">Registrar cosecha</option>
+        <option value="problem">Reportar problema</option>
+        <option value="note">Añadir nota</option>
+      </select>
+    </div>
+
+    <div id="addForm"></div>
+
+    <div class="screen-actions"><button onclick="handleAdd()">Realizar</button><button onclick="closeScreens()">Cerrar</button></div>
+  </div>
+
+  <!-- SIMPLE FOOTER (espacio) -->
+  <div style="height:80px"></div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

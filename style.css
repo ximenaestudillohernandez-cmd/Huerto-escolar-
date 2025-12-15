@@ -1,0 +1,103 @@
+/* Reset y básicos */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, Arial, Helvetica, sans-serif;background:#eef6ea;color:#222}
+#app{max-width:480px;margin:10px auto;border-radius:12px;overflow:hidden;background:transparent}
+
+/* TOPBAR */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#8BC34A,#6FAF3E);color:#fff
+}
+.topbar h1{margin:0;font-size:20px}
+.iconbtn{background:transparent;border:none;font-size:20px;cursor:pointer;color:inherit}
+
+/* MAIN */
+main{padding:12px}
+.plant-cards{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.hint{font-size:13px;color:#666;margin:6px 12px}
+
+/* tarjeta planta */
+.card{
+  background:var(--card-bg);min-width:150px;border-radius:12px;padding:12px;box-shadow:var(--card-shadow);text-align:center;color:var(--card-text)
+}
+.card .plant-icon{font-size:36px}
+.card h3{margin:8px 0 4px;font-size:16px}
+.card p{margin:0;font-size:13px}
+.status{font-weight:700;padding:6px;border-radius:8px;margin-top:8px;display:inline-block;font-size:13px}
+.status.green{background:#e6f7ea;color:#2a7a2f}
+.status.red{background:#ffecec;color:#b44}
+.status.yellow{background:#fff6d6;color:#806400}
+
+/* acciones */
+.actions-grid{display:flex;gap:10px;padding:10px}
+.action{flex:1;padding:10px;border-radius:12px;border:none;background:var(--btn-bg);color:var(--btn-text);font-weight:700;cursor:pointer;box-shadow:var(--btn-shadow)}
+
+/* bottom nav */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:100%;max-width:480px;display:flex;justify-content:space-around;background:rgba(255,255,255,0.95);padding:8px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.navbtn{background:transparent;border:none;font-size:20px;cursor:pointer}
+
+/* overlay + screens */
+#overlay{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.45);display:none;z-index:90}
+.screen{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;max-width:480px;background:var(--screen-bg);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.25);z-index:100;color:var(--screen-text)}
+.screen.big{height:80vh;overflow:auto}
+.hidden{display:none}
+
+/* avatar y layout */
+.avatar{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--avatar-bg);color:var(--avatar-text)}
+.profile-row{display:flex;gap:12px;align-items:center}
+.plant-top{display:flex;gap:12px;align-items:center}
+.plant-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+
+/* listas */
+.list{display:flex;flex-direction:column;gap:8px}
+.list .item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:var(--list-bg)}
+
+/* footer actions inside screens */
+.section-footer{margin-top:12px;font-size:13px;color:var(--muted)}
+.screen-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.screen-actions button{padding:8px 12px;border-radius:8px;border:none;background:var(--btn-bg);color:var(--btn-text);cursor:pointer}
+
+/* history */
+.historyList{max-height:140px;overflow:auto;padding-left:18px}
+
+/* sensores grid */
+.sensorsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+
+/* THEMES */
+/* Default variables */
+:root{
+  --card-bg:#fff;--card-text:#222;--card-shadow:0 6px 18px rgba(0,0,0,0.06);
+  --btn-bg:#8BC34A;--btn-text:#fff;--btn-shadow:0 6px 12px rgba(0,0,0,0.06);
+  --screen-bg:#fff;--screen-text:#222;--avatar-bg:#f1f1f1;--avatar-text:#333;--list-bg:#f7f7f7;--muted:#666
+}
+
+/* Theme A - Blanco iOS (already default) */
+.theme-a { --card-bg:#fff;--card-text:#222;--btn-bg:#8BC34A;--screen-bg:#fff;--avatar-bg:#f7f9f7; }
+
+/* Theme B - Colorido escolar */
+.theme-b{
+  --card-bg:linear-gradient(180deg,#fff7ef,#fff1e6); /* fallback */
+  --card-text:#3a2c0b;
+  --btn-bg:#ff7a18;
+  --screen-bg:#fffef6;
+  --avatar-bg:#fff3e6;
+  --list-bg:#fff9f2;
+  --card-shadow:0 6px 18px rgba(255,120,0,0.08);
+}
+
+/* Theme C - Naturaleza premium */
+.theme-c{
+  --card-bg:#f3f7f0;
+  --card-text:#0f2d18;
+  --btn-bg:#2f6b3a;
+  --btn-text:#fff;
+  --screen-bg:#fbfbfa;
+  --avatar-bg:#e9f2e6;
+  --list-bg:#eef6ea;
+  --card-shadow:0 8px 28px rgba(20,40,20,0.06);
+}
+
+/* responsive minor */
+@media(min-width:768px){
+  .plant-cards{gap:14px}
+  .card{min-width:170px}
+}
